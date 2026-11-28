@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DCBL Admission Test Admit Card</title>
+<style>
+  @page {
+    size: letter portrait;
+    margin: 0;
+  }
+  
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 8.5in;
+    height: 11in;
+    background-color: #f1f5f9;
+    font-family: "Times New Roman", Times, serif;
+    color: #000000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 15px 0;
+  }
+
+  /* Main Letter Size Page Container (8.5in x 11in) */
+  .page {
+    background-color: #ffffff;
+    width: 8.5in;
+    height: 11in;
+    max-height: 11in;
+    padding: 0.35in 0.4in;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+
+  @media print {
+    body {
+      background: #ffffff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .no-print {
+      display: none !important;
+    }
+    .page {
+      box-shadow: none !important;
+      margin: 0 !important;
+      width: 8.5in !important;
+      height: 11in !important;
+      max-height: 11in !important;
+      padding: 0.35in 0.4in !important;
+      page-break-after: avoid !important;
+      page-break-inside: avoid !important;
+    }
+  }
+
+  /* Utility Styles */
+  .sans { font-family: Arial, Helvetica, sans-serif !important; }
+  .text-center { text-align: center; }
+  .fw-bold { font-weight: bold; }
+  .uppercase { text-transform: uppercase; }
+  .font-mono { font-family: 'Courier New', Courier, monospace; }
+  .serif { font-family: "Times New Roman", Times, serif; }
+  /* Toolbar */
+  .toolbar {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 9999;
+  }
+  .toolbar button {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+  .toolbar button.secondary {
+    background-color: #475569;
+  }
+
+  /* Header Box */
+  .header-box {
+    border: 2px solid #000000;
+    border-radius: 12px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .header-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+  }
+  .header-text {
+    flex-grow: 1;
+    text-align: center;
+  }
+  .header-text h1 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 2px;
+  }
+  .header-text h2 {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+  .header-text p {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Course Bar */
+  .course-bar {
+    border: 1.5px solid #000000;
+    text-align: center;
+    padding: 4px 8px;
+    margin-top: 6px;
+    font-size: 13.5px;
+    background-color: #fafafa;
+  }
+
+  /* Title Row */
+  .title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    gap: 10px;
+  }
+  .photo-box {
+    width: 105px;
+    height: 130px;
+    border: 1.5px solid #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    font-size: 10.5px;
+    line-height: 1.3;
+    color: #333333;
+  }
+  .center-title {
+    flex-grow: 1;
+    text-align: center;
+  }
+  .center-title .exam-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #000000;
+  }
+  .center-title .admit-heading {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+    margin-bottom: 4px;
+  }
+  .center-title .reg-label {
+    font-size: 12px;
+    color: #444444;
+  }
+  .center-title .reg-no {
+    font-size: 20px;
+
+    font-weight: bold;
+    color: #1d4ed8;
+  }
+  .warning-box {
+    width: 110px;
+    height: 130px;
+    border: 1.5px solid #000000;
+    padding: 8px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  /* Data Section */
+  .section-container {
+    margin-top: 30px;
+  }
+  .section-header {
+    font-size: 16px;
+    font-weight: bold;
+    border-bottom: 1.5px solid #000000;
+    padding-bottom: 2px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .data-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .data-row {
+    display: flex;
+    padding-left:30px;
+    line-height: 1.5;
+  }
+  .data-label {
+    width: 200px;
+    font-size: 18px;  
+    font-weight: 400;
+    color: #000000;
+  }
+  .data-value {
+    flex-grow: 1;
+    font-size: 16px;  
+    font-weight: 500;
+    color: #000000;
+  }
+
+  /* Instructions */
+  .instructions-box {
+    font-family: "Times New Roman", Times, serif; 
+    font-size: 12px;
+    line-height: 1.25;
+    font-weight: 500;  
+    margin-top: 6px;
+    padding-left: 30px;  
+  }
+  .instructions-box ul {
+    padding-left: 18px;
+    margin-top: 3px;
+  }
+  .instructions-box li {
+    margin-bottom: 2.5px;
+  }
+
+  /* Footer & Signatures */
+  .footer-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 8px;
+    padding-top: 4px;
+  }
+  .footer-gate-policy {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+  .footer-gate-policy ul {
+    padding-left: 16px;
+    margin-top: 2px;
+  }
+  .signature-block {
+    text-align: center;
+    width: 180px;
+  }
+  .signature-img {
+    width: 110px;
+    height: 45px;
+    object-fit: contain;
+    margin-bottom: 2px;
+  }
+  .signature-line {
+    border-top: 1px solid #000000;
+    padding-top: 3px;
+    font-size: 11px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Bottom Banner */
+  .bottom-banner {
+    border-top: 1px solid #000000;
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+    padding-top: 5px;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">  
+  <button onclick="window.print()">Print / Save PDF</button>
+  <button class="secondary" onclick="window.close()">Close</button>
+</div> 
+
+<div class="page">
+  <div>
+    <!-- HEADER -->
+    <div class="header-box">
+      <img src="/dec_round_seal.png" alt="DEC Seal" class="header-logo" onerror="this.style.display='none'">
+      <div class="header-text">
+        <h1>Barak Upatyaka Banga Sahitya O Sanskriti Sammelan</h1>
+        <h2>DISTANCE EDUCATION CENTRE</h2>
+        <p>Banga Bhawan, Silchar - 788001</p>
+      </div>
+    </div>
+
+    <!-- COURSE BAR -->
+    <div class="course-bar">
+      Diploma Course in Bengali Language (<b>DCBL</b>) ::: Academic Session: <b>${year}-${String((parseInt(year, 10) + 1)).slice(-2)}</b>
+    </div>
+
+    <!-- TITLE ROW -->
+    <div class="title-row">
+      <div class="photo-box sans">
+        Affix recent<br>passport size<br>photograph
+      </div>
+      
+      <div class="center-title">
+        <p class="exam-title">${examName}</p>
+        <p class="admit-heading">ADMITTANCE CARD</p>
+        <p class="reg-label">Registration Number:</p>
+        <p class="reg-no sans font-mono">${regNo}</p>
+      </div>
+      
+      <div class="warning-box sans">
+        Mobile phones and electronic gadgets are strictly prohibited inside the Examination Hall.
+      </div>
+    </div>
+
+    <!-- CANDIDATE DETAILS -->
+    <div class="section-container">
+      <div class="section-header">Candidate Details</div>
+      <div class="data-grid">
+        <div class="data-row"><div class="data-label">Name :</div><div class="data-value sans uppercase">${reg.fullName || "—"}</div></div>  
+        <div class="data-row"><div class="data-label">Date of Birth :</div><div class="data-value sans">${dobFormatted}</div></div>
+        <div class="data-row"><div class="data-label">Mother's Name :</div><div class="data-value sans">${reg.motherName || "—"}</div></div>  
+        <div class="data-row"><div class="data-label">Father's Name :</div><div class="data-value sans">${reg.fatherName || "—"}</div></div> 
+      </div>
+    </div>
+
+    <!-- EXAMINATION DETAILS -->
+    <div class="section-container">
+      <div class="section-header">Examination Details</div>
+      <div class="data-grid">
+        <div class="data-row"><div class="data-label">Examination :</div><div class="data-value sans">${examName}</div></div>  
+        <div class="data-row"><div class="data-label">Registration No. :</div><div class="data-value sans font-mono">${regNo}</div></div> 
+        <div class="data-row"><div class="data-label">Examination Centre :</div><div class="data-value sans">${reg.examCentre || "—"}</div></div>    
+        <div class="data-row"><div class="data-label">Venue :</div><div class="data-value sans">${venue}</div></div>
+          
+        <div class="data-row"><div class="data-label">Date of Examination :</div><div class="data-value sans">${examDate}</div></div>
+          
+        <div class="data-row"><div class="data-label">Time of Examination :</div><div class="data-value sans">(${examTime})</div></div>  
+          
+      </div>
+    </div>
+
+    <!-- INSTRUCTIONS -->
+    <div class="section-container">
+      <div class="section-header">Instructions to Candidates</div>
+      <div class="instructions-box serif">
+        <p><b>Candidates must bring:</b> (i) Printed Admit Card with photo affixed, (ii) Original Valid Photo ID Card, and (iii) Blue/Black Ball Pen.</p>
+        <p style="margin-top:3px;"><b>General Instructions:</b></p>
+        <ul>
+          <li>Digital copies or photocopies of the Admit Card or Photo ID Card will <b>not</b> be accepted.</li>
+          <li>Candidates found using Unfair Means or engaging in dishonesty will be immediately expelled and disqualified.</li>
+          <li>Mobile phones, smartwatches, or electronic devices (active or off) are strictly forbidden in the examination hall.</li>
+          <li>Candidates are not permitted to bring any printed materials other than the Admit Card and Photo ID Card.</li>
+          <li><b>Any corrections in the Admit Card will be made on the day of the examination.</b></li>
+        </ul>
+         <p><b>Arrival &amp; Departure:</b></p>
+        <ul>
+          <li>Candidates must arrive at the venue between 10:30 AM and 11:30 AM.</li>
+          <li>The main gate will close strictly at 11:30 AM.</li>
+          <li>No candidate will be permitted to leave the hall before 12:30 PM.</li>
+        </ul>  
+          
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <!-- FOOTER & GATE POLICY -->
+    <div class="footer-flex">
+      <div class="footer-gate-policy">
+       
+      </div>
+      
+      <div class="signature-block">
+        <img src="/signature-kabir-hussain-coe.png" class="signature-img" alt="Signature" onerror="this.style.visibility='hidden'">
+        <div class="signature-line">Controller of Examinations</div>
+      </div>
+    </div>
+
+    <!-- BOTTOM BANNER -->
+    <div class="bottom-banner">
+      ■ Please retain your Admit Card for future stages of the admission process. ■
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
